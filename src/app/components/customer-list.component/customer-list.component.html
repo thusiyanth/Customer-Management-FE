@@ -1,0 +1,183 @@
+<div class="page-container">
+  <!-- Header Section -->
+  <header class="header">
+    <div class="header-content">
+      <h1 class="main-title">
+        <i class="fas fa-users"></i>
+        Customer Management System
+      </h1>
+      <p class="subtitle">Manage your customer database efficiently</p>
+    </div>
+  </header>
+
+  <div class="main-container">
+    <!-- Add Customer Form -->
+    <section class="form-section">
+      <div class="form-card">
+        <h2 class="section-title">
+          <i class="fas fa-plus-circle"></i>
+          Add New Customer
+        </h2>
+        
+        <form [formGroup]="addForm" (ngSubmit)="addCustomer()" class="customer-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="customerName">Full Name *</label>
+              <input 
+                id="customerName"
+                type="text" 
+                formControlName="customerName" 
+                placeholder="Enter customer full name"
+                class="form-input"
+                required 
+              />
+            </div>
+            
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input 
+                id="email"
+                type="email" 
+                formControlName="email" 
+                placeholder="Enter email address"
+                class="form-input"
+                required 
+              />
+            </div>
+            
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input 
+                id="phone"
+                type="tel" 
+                formControlName="phone" 
+                placeholder="Enter phone number"
+                class="form-input"
+              />
+            </div>
+            
+            <div class="form-group">
+              <label for="mobile">Mobile Number</label>
+              <input 
+                id="mobile"
+                type="tel" 
+                formControlName="mobile" 
+                placeholder="Enter mobile number"
+                class="form-input"
+              />
+            </div>
+            
+            <div class="form-group">
+              <label for="address1">Address Line 1</label>
+              <input 
+                id="address1"
+                type="text" 
+                formControlName="address1" 
+                placeholder="Enter address line 1"
+                class="form-input"
+              />
+            </div>
+            
+            <div class="form-group">
+              <label for="address2">Address Line 2</label>
+              <input 
+                id="address2"
+                type="text" 
+                formControlName="address2" 
+                placeholder="Enter address line 2"
+                class="form-input"
+              />
+            </div>
+            
+            <div class="form-group">
+              <label for="cityId">City ID</label>
+              <input 
+                id="cityId"
+                type="number" 
+                formControlName="cityId" 
+                placeholder="Enter city ID"
+                class="form-input"
+              />
+            </div>
+            
+            <div class="form-group">
+              <label for="identificationNo">Identification Number</label>
+              <input 
+                id="identificationNo"
+                type="text" 
+                formControlName="identificationNo" 
+                placeholder="Enter ID number"
+                class="form-input"
+              />
+            </div>
+          </div>
+          
+          <div class="checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" formControlName="isLegal" class="checkbox-input" />
+              <span class="checkbox-custom"></span>
+              Legal Entity
+            </label>
+            
+            <label class="checkbox-label">
+              <input type="checkbox" formControlName="isExistingCus" class="checkbox-input" />
+              <span class="checkbox-custom"></span>
+              Existing Customer
+            </label>
+          </div>
+          
+          <button type="submit" class="submit-btn">
+            <i class="fas fa-save"></i>
+            Add Customer
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Customer List -->
+    <section class="list-section">
+      <div class="list-card">
+        <h2 class="section-title">
+          <i class="fas fa-list"></i>
+          Customer List
+          <span class="customer-count">({{ customers.length }} customers)</span>
+        </h2>
+        
+        <div class="table-container">
+          <table class="customer-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Mobile</th>
+                <th>City ID</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let customer of customers" class="customer-row">
+                <td class="customer-name">{{ customer.customerName }}</td>
+                <td class="customer-email">{{ customer.email }}</td>
+                <td class="customer-phone">{{ customer.phone || '-' }}</td>
+                <td class="customer-mobile">{{ customer.mobile || '-' }}</td>
+                <td class="customer-city">{{ customer.cityId }}</td>
+                <td class="actions">
+                  <button (click)="deleteCustomer(customer.id!)" class="action-btn delete-btn" title="Delete Customer">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          
+          <div *ngIf="customers.length === 0" class="empty-state">
+            <i class="fas fa-users-slash"></i>
+            <h3>No customers found</h3>
+            <p>Add your first customer using the form above</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
